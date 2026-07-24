@@ -15,6 +15,9 @@ const path=require('path');
 
 let html=fs.readFileSync(path.join(__dirname,'..','coffee-log.html'),'utf8');
 html=html.replace(/<script src="[^"]*chart[^"]*"><\/script>/i,'<script>window.Chart=class{constructor(){}destroy(){}};</script>');
+/* v2.0: css/js가 별도 파일로 분리됨 — jsdom은 외부 리소스를 자동으로 불러오지 않으므로 로컬 js/*.js를 인라인으로 치환 */
+html=html.replace(/<script src="(js\/[^"]+\.js)"><\/script>/g,(m,rel)=>
+  '<script>'+fs.readFileSync(path.join(__dirname,'..',rel),'utf8')+'</script>');
 const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/'});
 const w=dom.window,d=w.document,errs=[];
 w.addEventListener('error',e=>errs.push(e.message));
@@ -151,8 +154,8 @@ try{
   A(Object.keys(St().settings.ui).length===0,'resetUI clears settings.ui');
 
   /* ── v1.3 레이더 눈금 backdrop 제거 (다크 모드 가독성) ── */
-  const appSrc=fs.readFileSync(path.join(__dirname,'..','coffee-log.html'),'utf8');
-  A(appSrc.includes('showLabelBackdrop:false'),'radar tick backdrop disabled');
+  const statsSrc=fs.readFileSync(path.join(__dirname,'..','js','stats.js'),'utf8');
+  A(statsSrc.includes('showLabelBackdrop:false'),'radar tick backdrop disabled');
 
   /* ── v1.4 재고 고도화 (보정·소진·예측) ── */
   const sb=St().beans[0];

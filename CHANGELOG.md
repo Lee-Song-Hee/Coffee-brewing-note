@@ -1,5 +1,17 @@
 # 변경 이력 (CHANGELOG.md)
 
+## v2.0 — 2026-07-24
+
+### 구조 변경 — 파일 분리 (기능 변경 없음)
+- **`coffee-log.html` 단일 파일 → CSS 1개 + JS 16개로 분리.** `css/style.css`, `js/data.js`·`theme.js`·`ui-custom.js`·`nav.js`·`timer.js`·`photos.js`·`log-form.js`·`feedback.js`·`log-list.js`·`beans.js`·`presets-guide.js`·`recipes.js`·`dashboard.js`·`stats.js`·`settings.js`·`init.js` (파일-구역 매핑은 `ARCHITECTURE.md` 참고).
+- 유지보수·개발 편의를 위한 사용자 요청. `file://`로 더블클릭해서 여는 오프라인 실행 경험을 지키기 위해 ES 모듈이 아닌 classic `<script src>`로만 로드 — 배포 시 `css/`, `js/` 폴더를 `coffee-log.html`과 함께 옮겨야 함(자세한 내용은 README 참고).
+- 기능·데이터 구조·UI 변경 없음. 순수 코드 재배치.
+- `tests/smoke.test.js`가 분리된 `js/*.js` 파일들을 인라인으로 읽어 jsdom에 주입하도록 수정.
+
+### 검증
+- 코드 내용이 분리 전후 1바이트도 유실·중복 없이 동일함을 라인 단위 diff로 확인(순서만 구역별로 재배치).
+- `tests/smoke.test.js` 92개 항목 통과 (Node.js v26.5.0, jsdom).
+
 ## v1.6 — 2026-07-21
 
 ### 추가 — 레시피 단계 형식 통일
